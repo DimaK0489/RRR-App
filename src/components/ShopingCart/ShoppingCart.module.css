@@ -1,0 +1,21 @@
+.container {
+  margin: 0 auto;
+  border: 1px solid #656161;
+  border-radius: 5px;
+  padding: 20px 20px;
+
+  max-width: 400px;
+}
+
+.title {
+  margin-bottom: 15px;
+}
+
+.lists {
+  margin-bottom: 15px;
+}
+
+.centerBtn {
+  display: block;
+  margin: 0 auto;
+}
