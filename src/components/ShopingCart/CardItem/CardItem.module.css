@@ -1,0 +1,21 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.item {
+  list-style: none;
+}
+
+.actions {
+  margin-bottom: 8px;
+}
+
+.btn {
+  background-color: #fff;
+  padding: 4px 10px;
+  border: 1px solid #333333;
+  border-radius: 5px;
+  margin-left: 10px;
+}

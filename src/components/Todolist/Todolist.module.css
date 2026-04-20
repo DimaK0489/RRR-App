@@ -1,0 +1,24 @@
+.container {
+  margin: 0 auto;
+  border: 1px solid #656161;
+  border-radius: 5px;
+  padding: 20px 20px;
+
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lists {
+  list-style-position: inside;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+}

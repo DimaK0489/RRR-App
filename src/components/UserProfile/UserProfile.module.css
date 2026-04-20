@@ -1,0 +1,25 @@
+.container {
+  margin: 0 auto;
+  border: 1px solid #656161;
+  border-radius: 5px;
+  padding: 20px 0;
+
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.content {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info {
+  font-size: 20px;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}

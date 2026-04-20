@@ -1,4 +1,4 @@
-.container {
+.appContainer {
   padding: 50px 40px;
   width: 100%;
   margin: 0 auto;
@@ -6,11 +6,4 @@
 .title {
   text-align: center;
   margin-bottom: 40px;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
 }
