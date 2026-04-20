@@ -1,0 +1,34 @@
+.counter {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.display {
+  font-size: 20px;
+  line-height: 100%;
+}
+.item {
+  color: #f00a0a;
+  font-size: 25px;
+}
+.btnAdd {
+  padding: 5px 15px;
+  background-color: #39db23;
+  border: none;
+}
+.btnAdd:hover {
+  background-color: #705638;
+  color: aliceblue;
+}
+.btnReset {
+  padding: 5px 15px;
+  color: #fff;
+  background-color: #235ddb;
+  border: none;
+}
+.btnReset:hover {
+  background-color: #3b976b;
+  color: rgb(6, 34, 59);
+}
