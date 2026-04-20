@@ -1,0 +1,21 @@
+.container {
+  padding: 20px 50px;
+  border: 1px solid #345;
+  border-radius: 20px;
+  background-color: rgb(130, 180, 231);
+}
+
+.title {
+  font-size: 25px;
+  font-weight: 500;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.name {
+  color: rgb(228, 25, 164);
+}
+
+.count {
+  font-size: 20px;
+}

@@ -1,0 +1,59 @@
+.container {
+  background-color: #268461;
+  padding: 50px 120px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 500;
+  color: #160d0d;
+}
+
+.countValue {
+  color: #dc3545;
+  font-size: 25px;
+}
+
+.btnContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
+}
+
+.btn {
+  min-width: 100px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  transition: all 0.2s ease;
+  color: #333;
+}
+
+.btnIncrease {
+  color: #007bff;
+  border-color: #007bff;
+}
+
+.btnReset {
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
+.btn:disabled {
+  background-color: #f9f9f9;
+  color: #ccc;
+  border-color: #eee;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
