@@ -1,0 +1,13 @@
+.imgGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.imgCard {
+  object-fit: cover;
+}
+.img {
+  width: 300px;
+  height: 250px;
+}

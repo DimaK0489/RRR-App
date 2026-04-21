@@ -1,29 +1,52 @@
+import { useEffect, useState, type ChangeEvent } from "react";
 import "./App.css";
-import { AddItem } from "./components/AddItem";
-import { Count } from "./components/Count";
-import { DisplayName } from "./components/DisplayName";
-import { Status } from "./components/Status";
-import { Todolist } from "./components/TodoList";
-import { Users } from "./components/Users";
+import { UpdatePictures } from "./components/UpdatePictures/UpdatePictures";
+import { Loading } from "./components/Loading/Loading";
 
 const App = () => {
-  const userData = { name: "Dima", age: 37, isMan: true };
-  const todoListData = [
-    { id: 1, title: "React" },
-    { id: 2, title: "Angular" },
-    { id: 3, title: "Vue" },
-  ];
-  const handlerButtonClick = (item: string) => alert(`Hello, ${item}`);
+  const [count, setCount] = useState<number>(3);
+  const [data, setData] = useState<string[]>([]);
+  const [updateCount, setUpdateCount] = useState<number>(0);
+  const [inputValue, setInputValue] = useState<number>(count);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    fetch(`https://dog.ceo/api/breeds/image/random/${count}`)
+      .then((res) => res.json())
+      .then((data) => {
+        setData(data.message ?? []);
+        setIsLoading(false);
+      })
+      .catch((err) => {
+        console.error(err);
+        setIsLoading(false);
+      });
+  }, [count]);
+
+  const handleUpdate = () => {
+    setCount(inputValue);
+    setUpdateCount((prev) => prev + 1);
+  };
+
+  const handleSelectPicture = (e: ChangeEvent<HTMLInputElement>) => {
+    setInputValue(Number(e.target.value));
+  };
+
   return (
-    <div className="container">
-      <h1 className="title">Test Props</h1>
-      <div className="content">
-        <Count score={100500} />
-        <DisplayName title="User_Name: Dima" />
-        <Status isOnline={false} />
-        <Users user={userData} />
-        <Todolist list={todoListData} />
-        <AddItem handleCall={handlerButtonClick} />
+    <div className="app">
+      <div className="appContainer">
+        <h2 className="appTitle">Task: dog gallery</h2>
+        {isLoading ? (
+          <Loading />
+        ) : (
+          <UpdatePictures
+            count={updateCount}
+            pictures={data}
+            selectCount={inputValue}
+            updatePicture={handleUpdate}
+            selectPicture={handleSelectPicture}
+          />
+        )}
       </div>
     </div>
   );
