@@ -1,0 +1,21 @@
+.list {
+  list-style: none;
+  max-width: 400px;
+  margin: 0 auto;
+
+  border: 1px solid #eb9898;
+  border-radius: 10px;
+  padding: 40px;
+}
+
+.item {
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.btn {
+  padding: 3px;
+  background: transparent;
+  border: 1px solid #244d05;
+  margin-left: 20px;
+}
