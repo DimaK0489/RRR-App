@@ -1,30 +1,63 @@
+import { useRef, useState } from "react";
 import "./App.css";
-import { AddItem } from "./components/AddItem";
-import { Count } from "./components/Count";
-import { DisplayName } from "./components/DisplayName";
-import { Status } from "./components/Status";
-import { Todolist } from "./components/TodoList";
-import { Users } from "./components/Users";
+import { List } from "./components/List";
+import type { User } from "./types/types";
+
+const data: User[] = [
+  { id: 1, name: "Dima", age: 30, isMan: true },
+  { id: 2, name: "Nika", age: 54, isMan: false },
+  { id: 3, name: "Olga", age: 21, isMan: false },
+  { id: 4, name: "Alex", age: 10, isMan: true },
+];
 
 const App = () => {
-  const userData = { name: "Dima", age: 37, isMan: true };
-  const todoListData = [
-    { id: 1, title: "React" },
-    { id: 2, title: "Angular" },
-    { id: 3, title: "Vue" },
-  ];
-  const handlerButtonClick = (item: string) => alert(`Hello, ${item}`);
+  const [state, setState] = useState<User[]>(data);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [inputValue, setInputValue] = useState<string>("");
+
+  const handleFocus = () => {
+    inputRef.current?.focus();
+  };
+
+  const handleUpdateItem = (id: number) => {
+    const updateState = state.map((item) => {
+      if (item.id === id) {
+        return { ...item, name: `!!! ${item.name}` };
+      }
+      return item;
+    });
+    setState(updateState);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      const newUser = {
+        id: Date.now(),
+        name: inputValue,
+        age: 123,
+        isMan: false,
+      };
+      setState([...state, newUser]);
+      setInputValue("");
+    }
+  };
+
   return (
     <div className="container">
-      <h1 className="title">Test Props</h1>
-      <div className="content">
-        <Count score={100500} />
-        <DisplayName title="User_Name: Dima" />
-        <Status isOnline={false} />
-        <Users user={userData} />
-        <Todolist list={todoListData} />
-        <AddItem handleCall={handlerButtonClick} />
+      <div className="ref">
+        <input
+          type="text"
+          ref={inputRef}
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          onKeyDown={handleKeyDown}
+          placeholder="Enter name"
+        />
+        <button style={{ padding: "5px" }} onClick={handleFocus}>
+          Focus
+        </button>
       </div>
+      <List items={state} updateUser={handleUpdateItem} />
     </div>
   );
 };
