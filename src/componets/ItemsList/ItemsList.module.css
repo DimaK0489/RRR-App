@@ -1,0 +1,21 @@
+.container {
+  margin-bottom: 20px;
+}
+
+.list {
+  list-style: none;
+}
+
+.item {
+  font-size: 23px;
+  font-style: italic;
+  color: rgb(55, 55, 52);
+  margin-bottom: 10px;
+}
+
+.title {
+  font-style: normal;
+  font-size: 20px;
+  color: rgb(86, 148, 182);
+  margin: 0 20px;
+}
