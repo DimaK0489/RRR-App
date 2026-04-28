@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import styles from "./ShoppingCart.module.css";
 import { CardItem } from "./CardItem/CardItem";
 import { CustomButton } from "../CustomButton/CustomButton";
@@ -10,22 +10,26 @@ export interface CartItem {
 }
 
 export const ShoppingCart = () => {
+  console.log("ShoppingCart render");
+
   const defaultState: CartItem[] = [
     { id: 1, title: "T-Shirt", count: 1 },
     { id: 2, title: "Trousers", count: 2 },
   ];
   const [cart, setCart] = useState<CartItem[]>(defaultState);
 
-  const handleIncrease = (id: number) => {
+  const handleIncrease = useCallback((id: number) => {
     setCart((prevCart) =>
       prevCart.map((el) =>
         el.id === id ? { ...el, count: el.count + 1 } : el,
       ),
     );
-  };
-  const handleRemove = (id: number) => {
+  }, []);
+
+  const handleRemove = useCallback((id: number) => {
     setCart((prevCart) => prevCart.filter((el) => el.id !== id));
-  };
+  }, []);
+
   const handleClear = () => setCart([]);
 
   return (

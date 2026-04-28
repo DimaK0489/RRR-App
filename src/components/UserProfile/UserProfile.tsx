@@ -1,13 +1,23 @@
 import { useState } from "react";
 import styles from "./UserProfile.module.css";
 import { CustomButton } from "../CustomButton/CustomButton";
+import { UserInfo } from "./UserInfo/UserInfo";
+
+export interface User {
+  name: string;
+  age: number;
+  isActive: boolean;
+}
 
 export const UserProfile = () => {
-  const [user, setUser] = useState({
+  console.log("UserProfile rerender");
+
+  const [user, setUser] = useState<User>({
     name: "Иван",
     age: 25,
     isActive: true,
   });
+  const [count, setCount] = useState<number>(0);
 
   const handleChangeName = () => {
     setUser((prev) => ({ ...prev, name: "Dima" }));
@@ -25,11 +35,15 @@ export const UserProfile = () => {
     <div className={styles.container}>
       <div className={styles.content}>
         <h3>User Profile</h3>
-        <div className={styles.info}>
-          <p>Name: {user.name}</p>
-          <p>Age: {user.age}</p>
-          <p>Active: {user.isActive ? "Yes" : "No"}</p>
+        <UserInfo data={user} />
+        <div>
+          <h4>Count: {count}</h4>
+          <CustomButton
+            name="+"
+            handleClick={() => setCount((prev) => prev + 1)}
+          />
         </div>
+
         <div className={styles.actions}>
           <CustomButton name="Change name" handleClick={handleChangeName} />
           <CustomButton name="Increase" handleClick={handleIncrease} />

@@ -1,6 +1,7 @@
 import type { CartItem } from "../ShoppingCart";
 import { CustomButton } from "../../CustomButton/CustomButton";
 import styles from "./CardItem.module.css";
+import React from "react";
 
 interface Props {
   item: CartItem;
@@ -8,7 +9,9 @@ interface Props {
   onRemove: (id: number) => void;
 }
 
-export const CardItem = ({ item, onIncrease, onRemove }: Props) => {
+export const CardItem = React.memo(({ item, onIncrease, onRemove }: Props) => {
+  console.log("CardItem render", item.title);
+
   return (
     <div className={styles.container}>
       <li className={styles.item} key={item.id}>
@@ -28,4 +31,4 @@ export const CardItem = ({ item, onIncrease, onRemove }: Props) => {
       </div>
     </div>
   );
-};
+});
