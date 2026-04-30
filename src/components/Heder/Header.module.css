@@ -1,0 +1,20 @@
+.header {
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 1px;
+}
+
+.header[data-theme="light"] {
+  background-color: #f0f0f0;
+  color: #393030;
+}
+
+.header[data-theme="dark"] {
+  background-color: #262424;
+  color: #c2b7b7;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+}
