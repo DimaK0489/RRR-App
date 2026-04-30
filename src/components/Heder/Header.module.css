@@ -1,7 +1,7 @@
 .header {
   padding: 20px;
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 1px;
 }
 
 .header[data-theme="light"] {
