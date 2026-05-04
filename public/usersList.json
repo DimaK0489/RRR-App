@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "Richard Lopez",
+    "username": "richard1",
+    "email": "richard.lopez1@example.com",
+    "city": "New York"
+  },
+  {
+    "id": 2,
+    "name": "Barbara Wilson",
+    "username": "barbara2",
+    "email": "barbara.wilson2@example.com",
+    "city": "Tokyo"
+  },
+  {
+    "id": 3,
+    "name": "Jennifer Martinez",
+    "username": "jennifer3",
+    "email": "jennifer.martinez3@outlook.com",
+    "city": "Tokyo"
+  },
+  {
+    "id": 4,
+    "name": "Joseph Wilson",
+    "username": "joseph4",
+    "email": "joseph.wilson4@outlook.com",
+    "city": "Paris"
+  },
+  {
+    "id": 5,
+    "name": "Michael Jackson",
+    "username": "michael5",
+    "email": "michael.jackson5@outlook.com",
+    "city": "Tokyo"
+  },
+  {
+    "id": 6,
+    "name": "David Davis",
+    "username": "david6",
+    "email": "david.davis6@example.com",
+    "city": "Berlin"
+  },
+  {
+    "id": 7,
+    "name": "Karen Miller",
+    "username": "karen7",
+    "email": "karen.miller7@example.com",
+    "city": "New York"
+  },
+  {
+    "id": 8,
+    "name": "Sarah Gonzalez",
+    "username": "sarah8",
+    "email": "sarah.gonzalez8@gmail.com",
+    "city": "London"
+  },
+  {
+    "id": 9,
+    "name": "John Smith",
+    "username": "john9",
+    "email": "john.smith9@yahoo.com",
+    "city": "Rome"
+  },
+  {
+    "id": 10,
+    "name": "Patricia Hernandez",
+    "username": "patricia10",
+    "email": "patricia.hernandez10@outlook.com",
+    "city": "Madrid"
+  }
+]
