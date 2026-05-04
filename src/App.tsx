@@ -4,6 +4,9 @@ import { CustomButton } from "./componets/CustomButton/CustomButton";
 import { ItemsList } from "./componets/ItemsList/ItemsList";
 import { SearchInput } from "./componets/SearchInput/SearchInput";
 import type { User } from "./types";
+import { withRenderTracker } from "./hoc/withRenderTracker";
+
+const ItemListWithTracker = withRenderTracker(ItemsList);
 
 const App = () => {
   const [count, setCount] = useState<number>(0);
@@ -42,7 +45,7 @@ const App = () => {
           title="Increase"
         />
         <SearchInput onChange={handleChangeSearch} />
-        <ItemsList itemsList={filterUsers} />
+        <ItemListWithTracker itemsList={filterUsers} />
       </div>
     </div>
   );
