@@ -1,0 +1,35 @@
+.container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background-color: #efa6a6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.content {
+  background-color: #ace090;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 90vw;
+}
+
+.text {
+  overflow-x: auto;
+  border-radius: 4px;
+  padding: 14px;
+  font-size: 20px;
+  color: #271a5f;
+}
+.btn {
+  padding: 10px;
+  background-color: #d24b4b;
+  border-radius: 3px;
+  border: 1px solid #271a5f;
+}
