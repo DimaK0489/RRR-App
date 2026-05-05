@@ -12,7 +12,7 @@ export const DisplayData = ({ data, onClose }: Props) => {
       <div className={styles.content}>
         <h2 className={styles.title}>Data registration Success</h2>
         <p className={styles.text}>{JSON.stringify(data, null, 2)}</p>
-        <button className={styles.btn} onClick={() => onClose()}>
+        <button className={styles.btn} onClick={onClose}>
           Close
         </button>
       </div>
